@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">PaintCraft</string>
+    <string name="tagline">Sketchbook 3D Voxel Sandbox</string>
+    <string name="nav_play_worlds">Play Worlds</string>
+    <string name="nav_paint_studio">Paint Studio</string>
+    <string name="nav_lan_play">Wi-Fi LAN</string>
+    <string name="nav_options">Options</string>
+    <string name="create_world">Create New World</string>
+    <string name="world_type_normal">Normal</string>
+    <string name="world_type_flat">Flat</string>
+    <string name="world_type_infinite_sea">Infinite Sea</string>
+    <string name="mode_survival">Survival</string>
+    <string name="mode_creative">Creative</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_nightmare">Nightmare</string>
+    <string name="pause_title">Paused</string>
+    <string name="resume_game">Resume</string>
+    <string name="save_and_exit">Save &amp; Exit</string>
+</resources>

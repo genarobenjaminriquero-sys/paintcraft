@@ -1,0 +1,6 @@
+{
+  "name": "PaintCraft",
+  "description": "Hand-painted 3D voxel sandbox game for Android featuring Survival and Creative modes, a 2D pixel asset studio, Scratch-style visual programming, 55+ blocks, 8+ minerals, 3 world types, Normal and Nightmare mechanics, 2 bosses, and automatic Wi-Fi LAN multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

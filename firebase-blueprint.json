@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "StoreItem": {
+      "title": "StoreItem",
+      "description": "A user-published PaintCraft creation (block, weapon/tool, creature, or player skin) shared in the Community Workshop.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Firebase Auth UID of creator" },
+        "authorName": { "type": "string", "description": "Display name of creator" },
+        "name": { "type": "string", "description": "Creation title" },
+        "description": { "type": "string", "description": "Short creation notes" },
+        "kind": { "type": "string", "enum": ["BLOCK", "TOOL", "CREATURE", "SKIN"] },
+        "published": { "type": "boolean", "description": "Must be true for public Community Workshop listings" },
+        "pixelsArgb": { "type": "array", "items": { "type": "integer" }, "description": "256 ARGB pixel colors (16x16)" },
+        "accentColorHex": { "type": "integer", "description": "Primary swatch color" },
+        "hardness": { "type": "number" },
+        "emitsLight": { "type": "boolean" },
+        "powerTier": { "type": "integer" },
+        "attackDamage": { "type": "number" },
+        "creatureShape": { "type": "string", "enum": ["QUADRUPED", "BIPED", "SLIME_FLOATER", "SEA_SERPENT"] },
+        "creatureBehavior": { "type": "string", "enum": ["PASSIVE", "TAMEABLE", "HOSTILE", "AQUATIC_HOSTILE"] },
+        "maxHealth": { "type": "number" },
+        "likesCount": { "type": "integer" },
+        "downloadsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "name", "description", "kind", "published",
+        "pixelsArgb", "accentColorHex", "hardness", "emitsLight", "powerTier",
+        "attackDamage", "creatureShape", "creatureBehavior", "maxHealth",
+        "likesCount", "downloadsCount", "createdAt", "updatedAt"
+      ]
+    },
+    "LikedItem": {
+      "title": "LikedItem",
+      "description": "Tracks which Community Workshop items a user has liked.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/store_items/{itemId}": {
+      "schema": { "$ref": "#/entities/StoreItem" },
+      "description": "Published community blocks, weapons, creatures, and player skins."
+    },
+    "/users/{userId}/liked_items/{itemId}": {
+      "schema": { "$ref": "#/entities/LikedItem" },
+      "description": "Per-user liked creation markers used for atomic like toggling."
+    }
+  }
+}
